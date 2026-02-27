@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { useSubscription } from '@/context/subscription';
 
@@ -53,10 +54,24 @@ export default function PaywallScreen() {
   const [selectedPlan, setSelectedPlan] = React.useState<Plan>('yearly');
 
   return (
-    <SafeAreaView className="flex-1 bg-red-500">
-      <ScrollView className="flex-1" contentInsetAdjustmentBehavior="automatic">
-        <View className="px-5 py-6">
-          <View className="w-full max-w-md self-center rounded-3xl bg-slate-950 px-5 py-6">
+    <View className="flex-1 bg-slate-950">
+      <LinearGradient
+        colors={['#020617', '#020617', '#020617']}
+        className="absolute inset-0"
+        pointerEvents="none"
+      />
+
+      {/* Ambient premium glows */}
+      <View pointerEvents="none" className="absolute inset-0">
+        <View className="h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl" style={{ top: -40, right: -40 }} />
+        <View className="h-48 w-48 rounded-full bg-cyan-400/15 blur-3xl" style={{ top: 160, left: -60 }} />
+        <View className="h-56 w-56 rounded-full bg-indigo-500/18 blur-3xl" style={{ bottom: -80, right: -40 }} />
+      </View>
+
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1" contentInsetAdjustmentBehavior="automatic">
+          <View className="px-5 py-6">
+            <View className="w-full max-w-md self-center rounded-3xl border border-white/10 bg-slate-950/90 px-5 py-6 shadow-2xl shadow-black/50">
             <View className="items-center gap-3">
               <Text className="text-center text-3xl font-extrabold tracking-tight text-white">
                 Unlock ZenPulse Premium
@@ -180,10 +195,11 @@ export default function PaywallScreen() {
                 Cancel anytime. No commitment.
               </Text>
             </View>
+            </View>
           </View>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 }
 
