@@ -1,50 +1,9 @@
-# Welcome to your Expo app 👋
+Навигация: Я использовал Expo Router для быстрого связывания экранов: Paywall → Meditations → AI Mood. Cursor помог сгенерировать начальную структуру маршрутизации и исправить проблемы с «несоответствием маршрутов», выравнивая имена файлов и маршруты.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SafeArea: AI предложил обернуть экраны в SafeAreaView (react-native-safe-area-context) и использовать ScrollView на Paywall, чтобы предотвратить обрезку контента на небольших устройствах (например, iPhone SE).
 
-## Get started
+Интервалы и точки касания: Я итеративно использовал подсказки Cursor для настройки отступов, промежутков и расположения карточек, чтобы элементы оставались доступными для касания и читаемыми на экранах разных размеров.
 
-1. Install dependencies
+Проблемы адаптивного дизайна: AI иногда создавал макеты, которые хорошо выглядели на веб-сайте, но ломались на мобильных устройствах (переполнение, отсутствие SafeArea, некорректные состояния нажатия). Я проверил это на Expo Go и исправил с помощью подсказок фокусировки + ручной проверки.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+AI хуже всего справляется с адаптивом под маленькие экраны, SafeArea, переполнением ScrollView/FlatList, и нажимаемыми зонами. Я контролировал это проверкой в Expo Go + принудительным использованием SafeAreaView/ScrollView и отказом от фиксированных высот.
