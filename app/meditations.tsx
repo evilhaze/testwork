@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { router } from 'expo-router';
-import { Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { Alert, FlatList, Image, Pressable, Text, View, type ImageSourcePropType } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,7 +12,8 @@ type Session = {
   title: string;
   intent: string;
   duration: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon?: keyof typeof Ionicons.glyphMap;
+  image?: ImageSourcePropType;
 };
 
 const SESSIONS: Session[] = [
@@ -21,7 +22,7 @@ const SESSIONS: Session[] = [
     title: 'Deep Sleep Reset',
     intent: 'Slow down and let go',
     duration: '10 min',
-    icon: 'moon',
+    image: require('../assets/images/deep-sleep.png'),
   },
   {
     id: 'focus-08',
@@ -144,14 +145,25 @@ export default function MeditationsScreen() {
                   }
                   Alert.alert('Starting session...', item.title);
                 }}>
-                <View className="relative h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
-                  <Ionicons name={item.icon} size={22} color="#A5F3FC" />
-                  {isLocked ? (
-                    <View className="absolute -right-1 -bottom-1 h-5 w-5 items-center justify-center rounded-full bg-black/70">
-                      <Ionicons name="lock-closed" size={12} color="#FFFFFF" />
-                    </View>
-                  ) : null}
-                </View>
+                {item.image ? (
+                  <View className="relative h-12 w-12 overflow-hidden rounded-2xl bg-slate-900">
+                    <Image source={item.image} className="h-12 w-12" resizeMode="cover" />
+                    {isLocked ? (
+                      <View className="absolute inset-0 items-center justify-center bg-black/40">
+                        <Ionicons name="lock-closed" size={16} color="#FFFFFF" />
+                      </View>
+                    ) : null}
+                  </View>
+                ) : (
+                  <View className="relative h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
+                    {item.icon ? <Ionicons name={item.icon} size={22} color="#A5F3FC" /> : null}
+                    {isLocked ? (
+                      <View className="absolute -right-1 -bottom-1 h-5 w-5 items-center justify-center rounded-full bg-black/70">
+                        <Ionicons name="lock-closed" size={12} color="#FFFFFF" />
+                      </View>
+                    ) : null}
+                  </View>
+                )}
 
                 <View className="min-w-0 flex-1">
                   <Text className="text-base font-semibold text-white" numberOfLines={1}>
