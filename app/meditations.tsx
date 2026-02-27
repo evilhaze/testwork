@@ -12,7 +12,7 @@ type Session = {
   title: string;
   intent: string;
   duration: string;
-  imageUrl: string;
+  icon: keyof typeof Ionicons.glyphMap;
 };
 
 const SESSIONS: Session[] = [
@@ -21,63 +21,63 @@ const SESSIONS: Session[] = [
     title: 'Deep Sleep Reset',
     intent: 'Slow down and let go',
     duration: '10 min',
-    imageUrl: 'https://picsum.photos/seed/sleep-10/200/200',
+    icon: 'moon',
   },
   {
     id: 'focus-08',
     title: 'Clear Focus',
     intent: 'Set intentions for today',
     duration: '8 min',
-    imageUrl: 'https://picsum.photos/seed/focus-08/200/200',
+    icon: 'sunny',
   },
   {
     id: 'stress-06',
     title: 'Stress Release',
     intent: 'Unclench and breathe',
     duration: '6 min',
-    imageUrl: 'https://picsum.photos/seed/stress-06/200/200',
+    icon: 'sparkles',
   },
   {
     id: 'gratitude-05',
     title: 'Gratitude Pause',
     intent: 'Notice what is good',
     duration: '5 min',
-    imageUrl: 'https://picsum.photos/seed/gratitude-05/200/200',
+    icon: 'heart',
   },
   {
     id: 'body-12',
     title: 'Body Scan',
     intent: 'Relax from head to toe',
     duration: '12 min',
-    imageUrl: 'https://picsum.photos/seed/body-12/200/200',
+    icon: 'body',
   },
   {
     id: 'calm-07',
     title: 'Calm in 7',
     intent: 'Quick nervous system reset',
     duration: '7 min',
-    imageUrl: 'https://picsum.photos/seed/calm-07/200/200',
+    icon: 'water',
   },
   {
     id: 'premium-15',
     title: 'Ocean Breath',
     intent: 'Premium session',
     duration: '15 min',
-    imageUrl: 'https://picsum.photos/seed/premium-15/200/200',
+    icon: 'planet',
   },
   {
     id: 'premium-20',
     title: 'Night Sanctuary',
     intent: 'Premium session',
     duration: '20 min',
-    imageUrl: 'https://picsum.photos/seed/premium-20/200/200',
+    icon: 'sparkles',
   },
   {
     id: 'premium-09',
     title: 'Anxiety Ease',
     intent: 'Premium session',
     duration: '9 min',
-    imageUrl: 'https://picsum.photos/seed/premium-09/200/200',
+    icon: 'leaf',
   },
 ];
 
@@ -144,15 +144,11 @@ export default function MeditationsScreen() {
                   }
                   Alert.alert('Starting session...', item.title);
                 }}>
-                <View className="relative h-16 w-16 overflow-hidden rounded-xl">
-                  <Image
-                    source={{ uri: item.imageUrl }}
-                    className="h-16 w-16"
-                    resizeMode="cover"
-                  />
+                <View className="relative h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
+                  <Ionicons name={item.icon} size={22} color="#A5F3FC" />
                   {isLocked ? (
-                    <View className="absolute inset-0 items-center justify-center rounded-xl bg-black/35">
-                      <Ionicons name="lock-closed" size={18} color="#FFFFFF" />
+                    <View className="absolute -right-1 -bottom-1 h-5 w-5 items-center justify-center rounded-full bg-black/70">
+                      <Ionicons name="lock-closed" size={12} color="#FFFFFF" />
                     </View>
                   ) : null}
                 </View>
