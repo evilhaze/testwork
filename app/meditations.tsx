@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { useSubscription } from '@/context/subscription';
 
@@ -86,79 +87,94 @@ export default function MeditationsScreen() {
   const lockedStartIndex = React.useMemo(() => Math.max(SESSIONS.length - 3, 0), []);
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-950">
-      <FlatList
-        data={SESSIONS}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: 28 }}
-        ItemSeparatorComponent={() => <View className="h-3" />}
-        ListHeaderComponent={() => (
-          <View className="mb-6 w-full max-w-md self-center">
-            <View className="flex-row items-start justify-between gap-3">
-              <View className="flex-1">
-                <Text className="text-3xl font-extrabold tracking-tight text-white">
-                  Meditations
-                </Text>
-                <Text className="mt-2 text-base leading-6 text-slate-300">
-                  Pick a session. Locked sessions require Premium.
-                </Text>
-              </View>
-
-              <Pressable
-                className="rounded-full border border-slate-600 bg-slate-900 px-4 py-2"
-                onPress={() => router.push('/ai-mood' as never)}>
-                <Text className="text-sm font-semibold text-slate-200">AI Mood</Text>
-              </Pressable>
-            </View>
-          </View>
-        )}
-        renderItem={({ item, index }) => {
-          const isLocked = !isSubscribed && index >= lockedStartIndex;
-
-          return (
-            <Pressable
-              className={
-                isLocked
-                  ? 'w-full max-w-md self-center flex-row items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/30 p-4 opacity-60'
-                  : 'w-full max-w-md self-center flex-row items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-4'
-              }
-              onPress={() => {
-                if (isLocked) {
-                  router.push('/' as never);
-                  return;
-                }
-                Alert.alert('Starting session...', item.title);
-              }}>
-              <View className="relative">
-                <Image
-                  source={{ uri: item.imageUrl }}
-                  className="h-16 w-16 rounded-xl"
-                  resizeMode="cover"
-                />
-                {isLocked ? (
-                  <View className="absolute inset-0 items-center justify-center rounded-xl bg-black/50">
-                    <Ionicons name="lock-closed" size={18} color="#FFFFFF" />
-                  </View>
-                ) : null}
-              </View>
-
-              <View className="min-w-0 flex-1">
-                <Text className="text-base font-semibold text-white" numberOfLines={1}>
-                  {item.title}
-                </Text>
-                <Text className="mt-1 text-sm text-slate-300" numberOfLines={1}>
-                  {item.intent}
-                </Text>
-              </View>
-
-              <View className="rounded-full bg-slate-800 px-3 py-1.5">
-                <Text className="text-xs font-semibold text-slate-200">{item.duration}</Text>
-              </View>
-            </Pressable>
-          );
-        }}
+    <View className="flex-1 bg-slate-950">
+      <LinearGradient
+        colors={['#020617', '#020617', '#020617']}
+        className="absolute inset-0"
+        pointerEvents="none"
       />
-    </SafeAreaView>
+
+      {/* Ambient meditation glows */}
+      <View pointerEvents="none" className="absolute inset-0">
+        <View className="h-40 w-40 rounded-full bg-emerald-500/15 blur-3xl" style={{ top: -40, left: -40 }} />
+        <View className="h-48 w-48 rounded-full bg-indigo-500/10 blur-3xl" style={{ top: 120, right: -60 }} />
+        <View className="h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" style={{ bottom: -80, left: -40 }} />
+      </View>
+
+      <SafeAreaView className="flex-1">
+        <FlatList
+          data={SESSIONS}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: 28 }}
+          ItemSeparatorComponent={() => <View className="h-3" />}
+          ListHeaderComponent={() => (
+            <View className="mb-6 w-full max-w-md self-center">
+              <View className="flex-row items-start justify-between gap-3">
+                <View className="flex-1">
+                  <Text className="text-3xl font-extrabold tracking-tight text-white">
+                    Meditations
+                  </Text>
+                  <Text className="mt-2 text-base leading-6 text-slate-300">
+                    Pick a session. Locked sessions require Premium.
+                  </Text>
+                </View>
+
+                <Pressable
+                  className="rounded-full border border-slate-600 bg-slate-900/80 px-4 py-2"
+                  onPress={() => router.push('/ai-mood' as never)}>
+                  <Text className="text-sm font-semibold text-slate-100">AI Mood</Text>
+                </Pressable>
+              </View>
+            </View>
+          )}
+          renderItem={({ item, index }) => {
+            const isLocked = !isSubscribed && index >= lockedStartIndex;
+
+            return (
+              <Pressable
+                className={
+                  isLocked
+                    ? 'w-full max-w-md self-center flex-row items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 opacity-70 shadow-lg shadow-black/40'
+                    : 'w-full max-w-md self-center flex-row items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/80 p-4 shadow-lg shadow-black/40'
+                }
+                onPress={() => {
+                  if (isLocked) {
+                    router.push('/' as never);
+                    return;
+                  }
+                  Alert.alert('Starting session...', item.title);
+                }}>
+                <View className="relative h-16 w-16 overflow-hidden rounded-xl">
+                  <Image
+                    source={{ uri: item.imageUrl }}
+                    className="h-16 w-16"
+                    resizeMode="cover"
+                  />
+                  {isLocked ? (
+                    <View className="absolute inset-0 items-center justify-center rounded-xl bg-black/35">
+                      <Ionicons name="lock-closed" size={18} color="#FFFFFF" />
+                    </View>
+                  ) : null}
+                </View>
+
+                <View className="min-w-0 flex-1">
+                  <Text className="text-base font-semibold text-white" numberOfLines={1}>
+                    {item.title}
+                  </Text>
+                  <Text className="mt-1 text-sm text-slate-300" numberOfLines={1}>
+                    {item.intent}
+                  </Text>
+                </View>
+
+                <View className="rounded-full bg-slate-800/90 px-3 py-1.5">
+                  <Text className="text-xs font-semibold text-slate-100">{item.duration}</Text>
+                </View>
+              </Pressable>
+            );
+          }}
+        />
+      </SafeAreaView>
+    </View>
   );
 }
 
